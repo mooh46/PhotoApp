@@ -8,6 +8,7 @@ from django.contrib.auth.admin import UserAdmin
 #allows us to edit user details on the details on the admin panel a
 admin.site.register(User, UserAdmin)
 admin.site.register(Post)
+admin.site.register(Comments)
 
 
 #so how hashing works when a user creates a password django hashes it so it unrecognizable so when the user log in with that password django hashes that one to and looks for the one that matches it

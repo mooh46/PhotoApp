@@ -8,6 +8,28 @@ from django.contrib.auth import login, logout,authenticate
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 
+@login_required
+def post(request,post_id):
+    pst = get_object_or_404(Post, pk=post_id)
+    form = CommentForm()
+    post_comments = pst.comment.all()
+    return render(request,'photoApp/post.html', {
+        'pst':pst,
+        'form':form,
+        'post_comments':post_comments,
+
+                   })
+
+def comments(request,post_id):
+    if request.method == "POST":
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            postt = get_object_or_404(Post, pk=post_id)
+            comment = form.cleaned_data['comment']
+            placed =  Comments(comment=comment, commenter=request.user, poster=postt)
+            placed.save()
+    return HttpResponseRedirect(reverse("post", args=[post_id]))
+
 
 
 @login_required
@@ -79,5 +101,12 @@ def profile(request,user_id):
         "profile_user":profile_user,
         "posts":posts,
     })
+
+def delete_post(request,post_id):
+    posst = get_object_or_404(Post, pk=post_id)
+    posst.delete()
+    return HttpResponseRedirect(reverse("feed"))
+
+
 
 

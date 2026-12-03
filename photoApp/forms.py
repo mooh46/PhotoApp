@@ -1,6 +1,6 @@
 from django import forms
 
-from photoApp.models import User, Post
+from photoApp.models import User, Post, Comments
 
 
 class RegisterForm(forms.Form):
@@ -45,3 +45,16 @@ class LoginForm(forms.Form):
 
     def clean_email(self):
         return self.cleaned_data['email'].lower()
+
+
+
+class  CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comments
+        fields = ('comment',)
+
+    comment = forms.CharField(
+        label='',
+        widget=forms.Textarea(attrs={'rows': 2, 'class': 'form-control', 'placeholder': 'Write a comment...'})
+    )
+

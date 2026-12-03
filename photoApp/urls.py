@@ -9,5 +9,8 @@ path('feed',views.feed,name='feed'),
 path('logout',views.log_out,name='logout'),
 path('new_post',views.new_post,name='new_post'),
 path('profile/<int:user_id>',views.profile,name='profile'),
+path('post/<int:post_id>', views.post,name='post'),
+path('comments/<int:post_id>', views.comments,name='comments'),
+path('delete/<int:pst_id>',views.delete_post,name='delete_post'),
 
 ]

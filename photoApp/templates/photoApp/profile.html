@@ -21,13 +21,16 @@
     <div class="row row-cols-3 g-2">
         {% for post in posts %}
         <div class="col">
+        <a href="{% url 'post' post.id %}">
             <div class="ratio ratio-1x1">
                 <img src="{{ post.picture.url }}" alt="post picture" class="object-fit-cover rounded">
             </div>
+        </a>
         </div>
         {% empty %}
         <p class="col-12 text-secondary text-center mb-0">No posts yet.</p>
         {% endfor %}
     </div>
 </div>
+
 {% endblock %}

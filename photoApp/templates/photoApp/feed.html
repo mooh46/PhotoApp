@@ -26,6 +26,9 @@
             <div class="mb-3">
                 {{ post.caption }}
             </div>
+            <a href="{% url 'post' post.id %}" class="text-secondary text-decoration-none" aria-label="View comments">
+                <i class="bi bi-chat"></i>
+            </a>
 
         </div>
     {% endfor %}

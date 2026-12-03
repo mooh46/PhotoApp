@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+{% block title %} Post Page{% endblock %}
+{% block body %}
+    <nav class="navbar bg-white border-bottom px-3">
+    <a class="navbar-brand" href="{% url 'feed' %}">PhotoShare</a>
+    <p class="navbar-brand ">Post Page</p>
+    {% if user.is_authenticated %}
+    <div>
+        <a href="{% url 'new_post' %}" class="btn btn-brand w-auto px-3">New post</a>
+        <a href="{% url 'profile' pst.author.id %}" class="btn btn-brand w-auto px-3">Profile</a>
+        <a href="{% url 'feed' %}" class="btn btn-brand w-auto px-3">Feed</a>
+        <a href="{% url 'logout' %}" class="btn btn-brand w-auto px-3">Logout</a>
+    </div>
+    {% endif %}
+</nav>
+    <div class="post-card">
+           <div class="mb-3 d-flex justfy-content-between">
+               <a class="post-author text-decoration-none text-dark" href="{% url 'profile' pst.author.id %}">{{ pst.author }}</a>
+               <span class="post-date">{{ pst.date_posted|date:"j M Y" }}</span>
+           </div>
+            <div class="mb-3">
+                <img src="{{ pst.picture.url }}" alt="post picture" class="post-image">
+            </div>
+            <div class="mb-3">
+                {{ pst.caption }}
+            </div>
+            {% if request.user == pst.author %}
+                <div>
+                    <a href="{% url 'delete_post' pst.id %}" class="btn btn-brand w-auto px-3">Delete</a>
+                </div>
+            {%endif  %}
+            <div>
+                <form action="{% url 'comments' pst.id %}" method="post" class="mt-3">
+                    {% csrf_token %}
+                    <h2><strong>Comments</strong></h2>
+                    {{ form.comment }}
+                    {{ form.text.errors }}
+                    <input type="submit" value="post" class="btn btn-brand w-auto px-3 mt-2">
+                </form>
+            </div>
+
+            <div class="mt-3">
+                {% for comment in post_comments%}
+                    <div class="mb-2">
+                    <a href="{% url 'profile' comment.commenter.id %}"> <strong>{{ comment.commenter }}</strong></a>
+                    <div>{{ comment }}</div>
+                {% empty %}
+                    <p class="text-secondary">No comments Yet</p>
+                    </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+{% endblock %}

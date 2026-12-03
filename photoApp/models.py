@@ -16,3 +16,14 @@ class Post(models.Model):
     picture = models.ImageField(upload_to='user_posts/')
     caption = models.TextField(blank=True)
     date_posted = models.DateTimeField(auto_now_add=True)
+
+
+
+class Comments(models.Model):
+    comment = models.TextField(blank=True)
+    commenter = models.ForeignKey(User, on_delete=models.CASCADE, related_name="opinion")
+    poster = models.ForeignKey(Post, on_delete=models.CASCADE, related_name="comment")
+
+
+    def __str__(self):
+        return self.comment

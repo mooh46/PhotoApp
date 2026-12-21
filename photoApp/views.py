@@ -1,12 +1,15 @@
 from django.core import paginator
 from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse, HttpResponseRedirect
+from django.views.defaults import permission_denied
 from .forms import *
 from .models import *
 from django.urls import reverse
 from django.contrib.auth import login, logout,authenticate
 from django.contrib.auth.decorators import login_required
+from  django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
+from django.core.exceptions import PermissionDenied
 
 @login_required
 def post(request,post_id):
@@ -102,11 +105,33 @@ def profile(request,user_id):
         "posts":posts,
     })
 
-def delete_post(request,post_id):
-    posst = get_object_or_404(Post, pk=post_id)
-    posst.delete()
+
+
+
+@login_required
+@require_POST
+def delete_view(request,pst_id):
+    pos_t = get_object_or_404(Post, pk=pst_id)
+    if request.user != pos_t.author:
+        raise permission_denied
+    pos_t.picture.delete(save=False)
+    pos_t.delete()
     return HttpResponseRedirect(reverse("feed"))
 
 
+@login_required
+@require_POST
+def bookmark(request,pst_id):
+    book_post =  get_object_or_404(Post, pk=pst_id)
+    if request.user in book_post.bookmarker.all():
+        user = request.user
+        book_post.bookmarker.remove(user)
+    else:
+        book_post.bookmarker.add(request.user)
+    return HttpResponseRedirect(reverse("bookmarked_posts"))
 
+
+def bookmark_page(request):
+    bookmarks = request.user.bookmarks.all()
+    return  render(request,"photoApp/boomarks.html",{'bookmarks':bookmarks})
 

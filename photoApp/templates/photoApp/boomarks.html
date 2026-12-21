@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+{% block title %}Bookmarks Page{% endblock %}
+{% block body %}
+    <nav class="navbar bg-white border-bottom px-3">
+    <a class="navbar-brand" href="{% url 'feed' %}">PhotoShare</a>
+    <p class="navbar-brand ">Post Page</p>
+    {% if user.is_authenticated %}
+    <div>
+        <a href="{% url 'new_post' %}" class="btn btn-brand w-auto px-3">New post</a>
+        <a href="{% url 'feed' %}" class="btn btn-brand w-auto px-3">Feed</a>
+        <a href="{% url 'logout' %}" class="btn btn-brand w-auto px-3">Logout</a>
+    </div>
+    {% endif %}
+</nav>
+<div class="post-card">
+    <div class="row row-cols-3 g-2">
+        {% for post in bookmarks %}
+        <div class="col">
+        <a href="{% url 'post' post.id %}">
+            <div class="ratio ratio-1x1">
+                <img src="{{ post.picture.url }}" alt="post picture" class="object-fit-cover rounded">
+            </div>
+        </a>
+        </div>
+        {% empty %}
+        <p class="col-12 text-secondary text-center mb-0">No posts yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

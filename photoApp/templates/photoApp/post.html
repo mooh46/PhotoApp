@@ -24,11 +24,27 @@
             <div class="mb-3">
                 {{ pst.caption }}
             </div>
-            {% if request.user == pst.author %}
+
                 <div>
-                    <a href="{% url 'delete_post' pst.id %}" class="btn btn-brand w-auto px-3">Delete</a>
+                    <form action="{% url 'delete_post' pst.id %}" method="post">
+                        {% csrf_token %}
+                        {% if request.user == pst.author %}
+                             <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        {% endif %}
+                    </form>
                 </div>
-            {%endif  %}
+                <div>
+                    <form action="{% url 'bookmark' pst.id %}" method="post">
+                        {% csrf_token %}
+                        {% if request.user in pst.bookmarker.all %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Un Bookmark</button>
+
+                       {% else %}
+                         <button type="submit" class="btn btn-sm btn-outline-danger">Bookmark</button>
+                        {% endif %}
+                    </form>
+                </div>
+
             <div>
                 <form action="{% url 'comments' pst.id %}" method="post" class="mt-3">
                     {% csrf_token %}

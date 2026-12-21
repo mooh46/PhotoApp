@@ -11,6 +11,8 @@ path('new_post',views.new_post,name='new_post'),
 path('profile/<int:user_id>',views.profile,name='profile'),
 path('post/<int:post_id>', views.post,name='post'),
 path('comments/<int:post_id>', views.comments,name='comments'),
-path('delete/<int:pst_id>',views.delete_post,name='delete_post'),
+path('delete/<int:pst_id>',views.delete_view,name='delete_post'),
+path('bookmark/<int:pst_id>',views.bookmark,name='bookmark'),
+path('bookmarked_posts',views.bookmark_page,name='bookmarked_posts'),
 
 ]

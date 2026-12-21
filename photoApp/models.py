@@ -4,6 +4,7 @@ from django.db import models
 # Create your models here.
 
 class User(AbstractUser):
+    bookmarks = models.ManyToManyField("Post",related_name="bookmarker")
     pass
 
 
@@ -27,3 +28,6 @@ class Comments(models.Model):
 
     def __str__(self):
         return self.comment
+
+
+

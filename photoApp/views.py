@@ -131,7 +131,36 @@ def bookmark(request,pst_id):
     return HttpResponseRedirect(reverse("bookmarked_posts"))
 
 
-def bookmark_page(request):
+@login_required
+def bookmark_page(request, user_id):
+    user = get_object_or_404(User, pk=user_id)
     bookmarks = request.user.bookmarks.all()
-    return  render(request,"photoApp/boomarks.html",{'bookmarks':bookmarks})
+    return  render(request,"photoApp/boomarks.html",{
+        'bookmarks':bookmarks,
+        'user':user,
+    })
+
+
+@login_required
+@require_POST
+def like(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+    if request.user in post.likes.all():
+        post.likes.remove(request.user)
+    else:
+        post.likes.add(request.user)
+    return HttpResponseRedirect(request.META.get('HTTP_REFERER', reverse('feed')))
+
+
+
+@login_required
+@require_POST
+def toggle_follow(request, user_id):
+    target = get_object_or_404(User, id=user_id)
+    if target != request.user:
+        if target in request.user.following.all():
+            request.user.following.remove(target)
+        else:
+            request.user.following.add(target)
+    return HttpResponseRedirect(reverse('profile', args=[user_id]))
 

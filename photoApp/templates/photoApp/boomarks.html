@@ -6,6 +6,7 @@
     <p class="navbar-brand ">Post Page</p>
     {% if user.is_authenticated %}
     <div>
+        <a href="{% url 'profile' user.id %}" class="btn btn-brand w-auto px-3">Profile</a>
         <a href="{% url 'new_post' %}" class="btn btn-brand w-auto px-3">New post</a>
         <a href="{% url 'feed' %}" class="btn btn-brand w-auto px-3">Feed</a>
         <a href="{% url 'logout' %}" class="btn btn-brand w-auto px-3">Logout</a>

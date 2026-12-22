@@ -44,3 +44,9 @@ nav {
 
 }
 
+.like-star {
+    color: #be185d;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+.like-star:hover { color: #9333ea; }

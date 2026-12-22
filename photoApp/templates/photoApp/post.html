@@ -10,6 +10,7 @@
         <a href="{% url 'profile' pst.author.id %}" class="btn btn-brand w-auto px-3">Profile</a>
         <a href="{% url 'feed' %}" class="btn btn-brand w-auto px-3">Feed</a>
         <a href="{% url 'logout' %}" class="btn btn-brand w-auto px-3">Logout</a>
+
     </div>
     {% endif %}
 </nav>
@@ -24,6 +25,14 @@
             <div class="mb-3">
                 {{ pst.caption }}
             </div>
+                <form action="{% url 'like' pst.id %}" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-link p-0 like-star" aria-label="Like">
+                    <i class="bi {% if user in pst.likes.all %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+                    </button>
+                <br>
+                    {{ pst.likes.count }}
+                </form>
 
                 <div>
                     <form action="{% url 'delete_post' pst.id %}" method="post">

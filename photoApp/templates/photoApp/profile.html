@@ -6,16 +6,31 @@
     <p class="navbar-brand ">Profile</p>
     {% if user.is_authenticated %}
     <div>
+        <a href="{% url 'bookmarked_posts' profile_user.id %}" class="btn btn-brand w-auto px-3">Saved Posts</a>
         <a href="{% url 'new_post' %}" class="btn btn-brand w-auto px-3">New post</a>
         <a href="{% url 'logout' %}" class="btn btn-brand w-auto px-3">Logout</a>
         <a href="{% url 'feed' %}" class="btn btn-brand w-auto px-3">Feed</a>
     </div>
     {% endif %}
 </nav>
+
+
 <div class="post-card text-center">
     <h1 class="h3 fw-bold mb-1">{{ profile_user.username }}</h1>
+    <div>
+        <p class="text-secondary">{{ profile_user.followers.count }} followers · {{ profile_user.following.count }} following</p>
+        {% if profile_user != user %}
+            <form action="{% url 'toggle_follow' profile_user.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-brand w-auto px-3">
+                {% if profile_user in user.following.all %}Unfollow{% else %}Follow{% endif %}
+                </button>
+            </form>
+        {% endif %}
+    </div>
     <p class="text-secondary mb-0">{{ posts.count }} posts</p>
 </div>
+
 
 <div class="post-card">
     <div class="row row-cols-3 g-2">

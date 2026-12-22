@@ -5,7 +5,8 @@ from django.db import models
 
 class User(AbstractUser):
     bookmarks = models.ManyToManyField("Post",related_name="bookmarker")
-    pass
+    following = models.ManyToManyField('self', symmetrical=False, related_name='followers', blank=True)
+
 
 
 class Post(models.Model):
@@ -17,6 +18,7 @@ class Post(models.Model):
     picture = models.ImageField(upload_to='user_posts/')
     caption = models.TextField(blank=True)
     date_posted = models.DateTimeField(auto_now_add=True)
+    likes = models.ManyToManyField(User, related_name='liked_posts', blank=True)
 
 
 
